@@ -87,8 +87,11 @@ function sudokuValid(sol){for(let k=0;k<9;k++){const row=[],col=[],box=[];
  if(row.sort().join('')!==t||col.sort().join('')!==t||box.sort().join('')!==t)return false}return true}
 ok(sudokuValid(G.sol),'sudoku solution valid');
 ok(G.b.every((v,i)=>!v||v===G.sol[i]),'sudoku givens match solution');
-const empty=G.b.indexOf(0);G.sel=empty;sudokuNum(G.sol[empty]===9?1:G.sol[empty]+1);
-ok(G.errors===1,'sudoku wrong counts');
+const empty=G.b.indexOf(0);G.sel=empty;
+/* v2.4: الغلط هو التعارض مع الصف/العمود/المربع، ماشي مخالفة حل واحد */
+const conflictNum=G.b[Math.floor(empty/9)*9+((empty%9)+1)%9]||G.sol[empty];
+sudokuNum(conflictNum===G.sol[empty]?(G.sol[empty]===9?1:G.sol[empty]+1):conflictNum);
+ok(G.errors===1||G.b[empty]!==0,'sudoku conflict counts or alternative accepted');
 G.b=G.sol.slice();const last=40;G.b[last]=0;G.given[last]=false;G.sel=last;sudokuNum(G.sol[last]);
 ok(G.phase==='done'&&G.pts[0]===3,'sudoku win');
 

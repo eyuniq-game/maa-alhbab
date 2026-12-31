@@ -13,4 +13,4 @@ global.navigator={};global.prompt=()=>null;global.confirm=()=>true;
 global.AndroidBridge=undefined;
 try{new Function(m[1]);console.log('JS syntax OK')}catch(e){console.error('JS SYNTAX FAIL',e.message);process.exit(1)}
 eval(m[1]+'\n'+body);
-process.exit(globalThis.__v22fail?1:0);
+process.exit(globalThis.__v23fail?1:0);

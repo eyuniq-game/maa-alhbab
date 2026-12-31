@@ -61,9 +61,9 @@ startGame('categories');clearTimers();
 G.answers=S.players.map(()=>['أمين','أسد','باب','أكادير','أتاي']);G.phase='review';G.marks={};
 catMark(0,0,2);
 ok(stageHTML().indexOf('mini sel')>=0,'categories selected mark visible');
-/* المزاد: أول مزايدة ممكنة هي 2 */
+/* المزاد: أول مزايدة ممكنة هي 1 (v2.4) */
 startGame('auction');clearTimers();
-ok(G.bid===1&&G.leader===-1,'auction opens at bid 1 (first bid 2)');
+ok(G.bid===0&&G.leader===-1,'auction opens at bid 0 (first bid 1, v2.4)');
 /* تعادل عادل */
 setPlayers(4);introCfg={rounds:3,timer:60,diff:1};startGame('fastest');clearTimers();
 G.times=[200,200,300,null];G.round=1;fastestFinish();clearTimers();
