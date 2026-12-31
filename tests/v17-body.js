@@ -29,7 +29,7 @@ go('settings');ok(appHTML().indexOf('كلماتكم الخاصة')>=0&&appHTML()
 go('tourney');ok(appHTML().indexOf('بطولة إقصائية')>=0&&appHTML().indexOf('بداو البطولة')>=0,'tourney setup renders');
 go('players');ok(appHTML().indexOf('وزّعو فرق متوازنة')>=0,'players has balance button');
 go('scores');ok(appHTML().indexOf('أوسمة اللمة')>=0,'scores has badges summary');
-go('settings');ok(appHTML().indexOf('اهتزاز تمرير التيليفون')>=0&&appHTML().indexOf('<b>2.4</b>')>=0,'settings passVib + version 2.4 (updated)');
+go('settings');ok(appHTML().indexOf('اهتزاز تمرير التيليفون')>=0&&appHTML().indexOf('<b>2.5</b>')>=0,'settings passVib + version 2.5 (updated)');
 openProfile(0);ok(appHTML().indexOf('الأوسمة')>=0&&appHTML().indexOf('أول فوز')>=0&&appHTML().indexOf('ملك المافيا')>=0,'profile renders badges');
 
 /* ===== وضع اللمة: اختيار، نقاط مجمعة، ترتيب حي، بطل وتتويج ===== */

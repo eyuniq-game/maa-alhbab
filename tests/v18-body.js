@@ -37,7 +37,7 @@ ok(window.__back()===false,'back from hero again exits');
 enterGames();go('players');
 ok(window.__back()===true&&view==='home','back from players goes to games');
 go('settings');
-ok(appHTML().indexOf('<b>2.4</b>')>=0,'settings version 2.4');
+ok(appHTML().indexOf('<b>2.5</b>')>=0,'settings version 2.5');
 
 /* استئناف محفوظ لا يضيع ولا يحجب */
 save('snapshot',{g:{gameId:'mime'},lamma:null});

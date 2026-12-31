@@ -3,6 +3,7 @@ package com.eyuniq.maalahbab;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
@@ -38,8 +39,11 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                // Fully offline: only bundled assets may load.
-                return url == null || !url.startsWith("file:///android_asset/");
+                // Offline game: only bundled assets load inside; the single
+                // allowed external link (Instagram @eyuniq.one) opens outside.
+                if (url != null && url.startsWith("file:///android_asset/")) return false;
+                if ("https://www.instagram.com/eyuniq.one/".equals(url)) openExternal(url);
+                return true;
             }
         });
         setContentView(web);
@@ -61,7 +65,25 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Opens the one allowed external link in the system browser/Instagram app. */
+    private void openExternal(final String url) {
+        runOnUiThread(new Runnable() {
+            @Override public void run() {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (Exception ignored) {
+                }
+            }
+        });
+    }
+
     public class Bridge {
+        /** Only the EYUNIQ Instagram profile may be opened from the game. */
+        @JavascriptInterface
+        public void openUrl(final String url) {
+            if ("https://www.instagram.com/eyuniq.one/".equals(url)) openExternal(url);
+        }
+
         /** System share sheet with plain text. User picks the destination. */
         @JavascriptInterface
         public void shareText(final String text) {

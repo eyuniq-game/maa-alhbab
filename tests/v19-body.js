@@ -80,7 +80,7 @@ ok(secOrder.every((v,i)=>v>=0&&(i===0||v>secOrder[i-1])),'settings sections orde
 ok(h.indexOf('id="customNew"')>=0&&h.indexOf('customExportText')>=0&&h.indexOf('customImportText')>=0&&h.indexOf('تصدير واستيراد')>=0,'settings: custom add/export/import embedded');
 ['sound','vib','passVib','night','reduceMotion','kids'].forEach(k=>{
  ok(h.indexOf('S.'+k+'=!S.'+k)>=0,'settings toggle present: '+k);});
-ok(h.indexOf('<b>2.4</b>')>=0&&h.indexOf('رجّع التطبيق كيف كان')>=0,'settings: version 2.4 + reset');
+ok(h.indexOf('<b>2.5</b>')>=0&&h.indexOf('رجّع التطبيق كيف كان')>=0,'settings: version 2.5 + reset');
 ok(NAV().indexOf('class="on" onclick="go(\'settings\')"')>=0,'nav active=settings');
 /* إضافة/استيراد/حذف كلمة من الإعدادات نفسها */
 ok(customAdd('words','زقزوقة اللمة')===true&&view==='settings'&&H().indexOf('زقزوقة اللمة')>=0,'custom add inside settings');
