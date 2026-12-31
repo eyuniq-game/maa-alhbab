@@ -7,7 +7,7 @@ const NEW=['g2048','mines','hangman','snake','checkers','connect4','sliding','ma
 NEW.forEach(id=>{const g=gameById(id);
  ok(!!g&&!!ENGINES[id]&&!!PTS[id]&&!!ICONS[g.ic],'catalog+engine+pts+icon: '+id)});
 ok(html.indexOf('confetti')>=0&&html.indexOf('heroStats')>=0&&html.indexOf('cat-board')>=0,'lively hero + category cards');
-ok(html.indexOf('cubeScene')>=0&&html.indexOf('three')<0,'CSS cube kept, no three.js');
+ok(html.indexOf('three')<0,'no three.js');
 S.players=[{name:'أيوب',team:0},{name:'يوسف',team:1}];S.mode='solo';S.kids=false;
 function fresh(id){introCfg={rounds:1,timer:60,diff:1};startGame(id);clearTimers();return G}
 

@@ -24,6 +24,10 @@ input:focus{border-color:var(--clay)}
 .lockup{display:block;margin:0 auto;width:104px;min-width:96px;height:auto}
 .lockup .ln{display:none}body.night .lockup .ln{display:block}body.night .lockup .ik{display:none}
 .lockup img{width:100%;height:auto;display:block}
+.gameLogo{display:block;width:100%;height:auto}.lgInk{fill:#241D17}body.night .lgInk{fill:#C4A47C}
+.heroLogo{width:min(48vw,196px);margin:0 auto;animation:logoFloat 5s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.heroLogo{animation:none}}
 .brand{flex:1}
 .brand .t{font-family:'EYPlex';font-size:20px;font-weight:700}
 .brand .s{font-size:12px;color:var(--muted);letter-spacing:.4px}
@@ -39,9 +43,6 @@ input:focus{border-color:var(--clay)}
 .heroHome{position:relative;overflow:hidden;text-align:center;border:1px solid var(--border);border-radius:24px;padding:20px 20px 26px;background:radial-gradient(120% 90% at 85% -10%,var(--heroBlob1) 0%,transparent 55%),radial-gradient(110% 85% at 8% 108%,var(--heroBlob2) 0%,transparent 55%),radial-gradient(70% 55% at 50% 42%,var(--heroBlob3) 0%,transparent 70%),var(--surface)}
 .heroHome:before{content:'';position:absolute;inset:0;background-image:radial-gradient(var(--heroWeave) 1px,transparent 1.4px);background-size:14px 14px;pointer-events:none}
 .heroHome>*{position:relative;z-index:1}
-.cubeWrap{width:118px;height:118px;margin:0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle,var(--soft) 0%,transparent 68%)}
-.cubeWrap img{width:80px;height:auto;display:block}
-.cubeWrap .ln{display:none}body.night .cubeWrap .ln{display:block}body.night .cubeWrap .ik{display:none}
 .heroHome h1{margin:6px 0 0;font-size:clamp(44px,13vw,58px);font-weight:700;line-height:1.2}
 .heroHome .heroLine{margin:6px auto 0;color:var(--muted);font-size:16px;max-width:92%}
 .heroHome .tag{display:inline-block;margin-top:14px;background:var(--soft);border:1px solid var(--border);color:var(--clay);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;direction:ltr}
@@ -58,8 +59,6 @@ input:focus{border-color:var(--clay)}
 /* v1.8: Hero شاشة افتتاح كاملة مستقلة، والألعاب في صفحة أخرى */
 body.heroView #app{padding-bottom:16px}
 .heroPage{min-height:calc(100dvh - 32px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px 36px;border-radius:28px}
-.heroPage .cubeWrap{width:152px;height:152px}
-.heroPage .cubeWrap img{width:106px}
 .heroPage h1{font-size:clamp(52px,15vw,68px)}
 .heroPage .heroLine{font-size:18px;margin-top:10px}
 .heroInsta{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:var(--soft);border:1px solid var(--border);color:var(--clay);padding:10px 22px;border-radius:999px;font-size:20px;font-weight:700;direction:ltr;letter-spacing:.3px}
@@ -324,15 +323,7 @@ body.reduceMotion.themeAnim,body.reduceMotion.themeAnim *{transition:none!import
 .playAct{border-radius:var(--r-lg);padding:20px}
 .heroPage{padding:var(--s6) 22px 36px}
 .heroLine{letter-spacing:.1px}
-.cubeHint{margin:10px 0 0;color:var(--muted);font-size:13px;font-weight:600}
-/* مكعب EYUNIQ ثلاثي خفيف: 6 أوجه CSS فقط، الوجه الأمامي هو الشعار الأصلي كما هو */
-.cubeScene{width:152px;height:152px;margin:0 auto;display:flex;align-items:center;justify-content:center;perspective:760px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;outline:none}
-.cubeScene:active{cursor:grabbing}
-.cubeScene:focus-visible{outline:3px solid var(--clay);outline-offset:4px;border-radius:50%}
-.cube3d{position:relative;width:104px;height:104px;transform-style:preserve-3d;will-change:transform}
-.cubeFace{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:2px solid var(--border);border-radius:18px;background:var(--surface);color:var(--clay);font-weight:700;backface-visibility:hidden;overflow:hidden}
-.cubeFace img{width:88px;height:auto;display:block}
-.cubeFace .ln{display:none}body.night .cubeFace .ln{display:block}body.night .cubeFace .ik{display:none}
+/* v2.3: لوغو «مع الحباب» دائرة اللمة، بلا لوغو المنصة */
 .cf-front{transform:translateZ(52px)}
 .cf-back{transform:rotateY(180deg) translateZ(52px);background:linear-gradient(145deg,var(--clay),#7E3520);color:var(--cream);font-size:24px;letter-spacing:1px;direction:ltr}
 .cf-right{transform:rotateY(90deg) translateZ(52px);background:linear-gradient(145deg,var(--surface),var(--soft))}
@@ -342,7 +333,6 @@ body.reduceMotion.themeAnim,body.reduceMotion.themeAnim *{transition:none!import
 .diceDots{display:grid;grid-template-columns:repeat(3,16px);gap:9px}
 .diceDots i{width:16px;height:16px;border-radius:50%;background:var(--clay)}
 .diceDots i.off{background:transparent}
-.cubeShadow{width:110px;height:18px;margin:-16px auto 0;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,var(--heroBlob1) 0%,transparent 70%);pointer-events:none}
 /* v2.2: لوحات وألغاز — هوية طين وكتان، اتجاه اللوحات LTR */
 .bdWrap{direction:ltr;max-width:360px;margin:0 auto}
 .bdGrid{display:grid;gap:5px}
@@ -437,8 +427,6 @@ body.reduceMotion .confetti i{animation:none}
 .quick{position:relative;overflow:hidden}
 .card{box-shadow:0 3px 12px rgba(90,55,30,.07)}
 
-@media (prefers-reduced-motion:reduce){.cube3d{transition:none!important}}
-body.reduceMotion .cube3d{transition:none!important}
 </style>
 </head>
 <body>
@@ -491,15 +479,8 @@ const ICONS={
  insta:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>'
 };
 const icon=(n,sz)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" '+(sz?'width="'+sz+'" height="'+sz+'"':'')+'>'+(ICONS[n]||ICONS.dice)+'</svg>';
-const LOCKUP='<span class="lockup"><img class="ik" src="identity/lockup-ink.png" alt="EYUNIQ"><img class="ln" src="identity/lockup-linen.png" alt="EYUNIQ"></span>';
-const CUBE='<div class="cubeScene" id="cubeScene" role="button" tabindex="0" aria-label="مكعب EYUNIQ، جرّوه بصباعكم باش يدور"><div class="cube3d" id="cube3d">'
-+'<span class="cubeFace cf-front"><img class="ik" src="identity/cube-ink.png" alt="شعار EYUNIQ"><img class="ln" src="identity/cube-linen.png" alt="شعار EYUNIQ"></span>'
-+'<span class="cubeFace cf-back">EYU8</span>'
-+'<span class="cubeFace cf-right"><span class="diceDots"><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i><i class="off"></i><i></i></span></span>'
-+'<span class="cubeFace cf-left">44</span>'
-+'<span class="cubeFace cf-top">مع الحباب</span>'
-+'<span class="cubeFace cf-bottom">@eyuniq.one</span>'
-+'</div></div><div class="cubeShadow" aria-hidden="true"></div>';
+const GAME_LOGO='<svg class="gameLogo" viewBox="180 150 664 664" role="img" aria-label="لوغو مع الحباب"><path fill="#A2482E" d="M646 259A286 286 0 0 1 787 591L700 566A196 196 0 0 0 604 339Z"/><path fill="#4E6B4A" d="M680 743A286 286 0 0 1 344 743L397 671A196 196 0 0 0 627 671Z"/><path class="lgInk" d="M228 542A286 286 0 0 1 453 232L471 320A196 196 0 0 0 317 532Z"/><circle cx="512" cy="232" r="50" fill="#A2482E"/><circle cx="754" cy="652" r="50" fill="#4E6B4A"/><circle class="lgInk" cx="270" cy="652" r="50"/><path fill="#A2482E" d="M472 442L596 512L472 582Z"/></svg>';
+const LOCKUP='<span class="lockup">'+GAME_LOGO+'</span>';
 let heroIntroDone=false;
 
 /* ============ بنوك المحتوى المغربية الأصلية ============ */
@@ -835,30 +816,12 @@ function renderHero(){
  let resume='';
  if(lamma&&!lamma.done)resume='عندكم لمة جارية ما كمّلتوهاش، غادي تلقاوها في صفحة اللعب.';
  else if(snapG&&snapG.gameId&&gameById(snapG.gameId))resume='عندكم لعبة ما كمّلتوهاش: '+gameById(snapG.gameId).n+'، غادي تلقاوها في صفحة اللعب.';
- $('#app').innerHTML='<div class="heroHome heroPage'+introCls+'"><div class="confetti" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i><i class="c7"></i><i class="c8"></i></div>'+CUBE+'<h1>مع الحباب</h1>'+
- '<p class="heroLine">هاتف واحد، 44 لعبة، والضحك مضمون.</p><p class="cubeHint">جرّو المكعب بصباعكم باش يدور</p>'+
+ $('#app').innerHTML='<div class="heroHome heroPage'+introCls+'"><div class="confetti" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i class="c5"></i><i class="c6"></i><i class="c7"></i><i class="c8"></i></div><div class="heroLogo">'+GAME_LOGO+'</div><h1>مع الحباب</h1>'+
+ '<p class="heroLine">هاتف واحد، 44 لعبة، والضحك مضمون.</p>'+
  '<div class="heroStats"><span><b>44</b> لعبة</span><span><b>7</b> أصناف</span><span>بلا نت</span><span>هاتف واحد</span></div>'+
  '<span class="heroInsta">'+icon('insta',24)+'@eyuniq.one</span>'+
  '<button class="heroCta" onclick="enterGames()">'+icon('play',24)+' العب دابا</button>'+
  (resume?'<p class="heroResume">'+esc(resume)+'</p>':'')+'</div>';
- initCube3d();
-}
-let cubeRX=-14,cubeRY=-24,cubeRAF=0,cubePauseUntil=0;
-function cubeApply(){const c=$('#cube3d');if(c&&c.style)c.style.transform='rotateX('+cubeRX+'deg) rotateY('+cubeRY+'deg)'}
-function initCube3d(){
- const scene=$('#cubeScene');if(!scene||typeof scene.addEventListener!=='function')return;
- cubeApply();
- let drag=null;
- scene.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};cubePauseUntil=Date.now()+5000;if(scene.setPointerCapture)try{scene.setPointerCapture(e.pointerId)}catch(_){}});
- scene.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);cubeRY+=dx*.55;cubeRX=Math.max(-62,Math.min(62,cubeRX-dy*.45));drag.x=e.clientX;drag.y=e.clientY;cubePauseUntil=Date.now()+5000;cubeApply()});
- const end=()=>{if(drag&&drag.moved<8){cubeRY+=90;const c=$('#cube3d');if(c&&c.style){c.style.transition='transform 520ms cubic-bezier(.22,1,.36,1)';cubeApply();setTimeout(()=>{if(c.style)c.style.transition=''},560)}if(typeof buzz==='function')buzz(12)}drag=null;cubePauseUntil=Date.now()+4000};
- scene.addEventListener('pointerup',end);scene.addEventListener('pointercancel',()=>{drag=null});
- scene.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();cubeRY+=(e.key==='ArrowLeft'?-90:90);cubePauseUntil=Date.now()+4000;cubeApply()}});
- if(typeof requestAnimationFrame==='function'&&motionOK()){
-  cancelAnimationFrame(cubeRAF);
-  let last=0;const tick=t=>{if(view!=='hero')return;if(Date.now()>cubePauseUntil&&!drag){const target=-10+Math.sin(t/2600)*24;cubeRY+=(target-cubeRY)*.025;cubeRX+=(-14-cubeRX)*.025;cubeApply()}last=t;cubeRAF=requestAnimationFrame(tick)};
-  cubeRAF=requestAnimationFrame(tick);
- }
 }
 function renderHome(){
  const list=visibleGames();

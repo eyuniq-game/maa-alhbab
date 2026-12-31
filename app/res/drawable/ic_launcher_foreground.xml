@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- لوغو «مع الحباب» دائرة اللمة v2.3 — متجه، منطقة آمنة للأيقونة التكيفية -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="1024" android:viewportHeight="1024">
+    <group android:scaleX="0.68" android:scaleY="0.68"
+        android:translateX="163.8" android:translateY="163.8">
+        <path android:fillColor="#A2482E" android:pathData="M646,259A286,286 0,0 1,787 591L700,566A196,196 0,0 0,604 339Z"/>
+        <path android:fillColor="#4E6B4A" android:pathData="M680,743A286,286 0,0 1,344 743L397,671A196,196 0,0 0,627 671Z"/>
+        <path android:fillColor="#241D17" android:pathData="M228,542A286,286 0,0 1,453 232L471,320A196,196 0,0 0,317 532Z"/>
+        <path android:fillColor="#A2482E" android:pathData="M512,182a50,50 0,1 0,0.1 0Z"/>
+        <path android:fillColor="#4E6B4A" android:pathData="M754,602a50,50 0,1 0,0.1 0Z"/>
+        <path android:fillColor="#241D17" android:pathData="M270,602a50,50 0,1 0,0.1 0Z"/>
+        <path android:fillColor="#A2482E" android:pathData="M472,442L596,512L472,582Z"/>
+    </group>
+</vector>

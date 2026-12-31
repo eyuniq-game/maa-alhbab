@@ -6,7 +6,7 @@
 دوره. حتى 15 لاعباً، فردي أو فريقين، مع وضع اللمة ووضع الأطفال والوضع
 الليلي، ونقاط ومجموعات وإحصائيات محفوظة في الجهاز.
 
-> الحالة: إصدار v2.2 قيد التحضير للنشر — المستودع خاص حتى اعتماد الجاهزية.
+> الحالة: إصدار v2.3 — لوغو خاص باللعبة «دائرة اللمة».
 
 ## الأصناف السبعة
 
@@ -32,7 +32,7 @@
 
 ## التثبيت
 
-نزّل `MAA-ALHBAB-v2.2.apk` من صفحة الإصدارات (Releases) وثبّته. الإصدارات
+نزّل `MAA-ALHBAB-v2.3.apk` من صفحة الإصدارات (Releases) وثبّته. الإصدارات
 الجديدة كتثبّت فوق القديمة بنفس شهادة التوقيع، والنقاط كتبقى.
 
 بصمة SHA-256 للإصدار الحالي في `release/SHA256SUMS.txt`.
@@ -41,14 +41,14 @@
 
 ```
 app/
-  AndroidManifest.xml          com.eyuniq.maalahbab · v2.2 (13)
+  AndroidManifest.xml          com.eyuniq.maalahbab · v2.3 (14)
   assets/index.html            اللعبة كاملة (HTML/CSS/JS، بلا مكتبات)
   assets/fonts/                IBM Plex Sans + Arabic (رخصة OFL)
-  assets/identity/             شعار EYUNIQ
+  assets/identity/             لوغو اللعبة «دائرة اللمة»
   res/                         أيقونة التطبيق
   src/com/eyuniq/maalahbab/    غلاف Android (WebView)
 tests/                         اختبارات منطق الألعاب (Node)
-screenshots/                   لقطات v2.2
+screenshots/                   لقطات
 release/                       ملف الإصدار وبصمته
 docs/                          خطة النشر وحزمة الحسابات
 ```
@@ -68,7 +68,7 @@ TOOLCHAIN=/path/to/toolchain ./build_apk.sh
 ## الهوية
 
 EYUNIQ — طين وكتان (Clay & Linen)، خط IBM Plex Sans Arabic + IBM Plex Sans،
-شعار المكعب. التاغ: `@eyuniq.one`.
+لوغو اللعبة «دائرة اللمة» (ثلاثة أقواس ورؤوس ومثلث لعب). التاغ: `@eyuniq.one`.
 
 ## الرخصة
 
